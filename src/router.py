@@ -4,8 +4,8 @@ by overriding LLM_BASE_URL and LLM_API_KEY in .env.
 """
 import os
 import asyncio
-from dataclasses import dataclass
-from typing import Optional
+from dataclasses import dataclass, field
+from typing import Any
 from openai import AsyncOpenAI
 from tenacity import retry, stop_after_attempt, wait_exponential_jitter, retry_if_exception_type
 from openai import RateLimitError, APIError
@@ -39,9 +39,11 @@ class Router:
     api_key: str
     base_url: str = "http://localhost:8080/v1"   # OmniRoute default
     app_name: str = "ai_intern_find"
-    _client: Optional[AsyncOpenAI] = None
-    _sem: Optional[asyncio.Semaphore] = None
-    _use_json_mode: bool = True   # some free models choke on response_format
+
+    # Internal state set in __post_init__; declared here for the type checker.
+    _client: AsyncOpenAI = field(init=False)
+    _sem: asyncio.Semaphore = field(init=False)
+    _use_json_mode: bool = field(init=False, default=True)
 
     def __post_init__(self):
         self._client = AsyncOpenAI(
@@ -83,20 +85,17 @@ class Router:
         async with self._sem:
             # OmniRoute accepts the standard OpenAI payload. "models" fallback list
             # is OpenRouter-specific; OmniRoute does its own routing via Auto mode.
-            kwargs = dict(
-                model=MODELS[role],
-                messages=[
+            kwargs: dict[str, Any] = {
+                "model": MODELS[role],
+                "messages": [
                     {"role": "system", "content": system},
                     {"role": "user",   "content": user},
                 ],
-                temperature=temperature,
-                max_tokens=max_tokens,
-            )
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+            }
             if json_mode and self._use_json_mode:
-                try:
-                    kwargs["response_format"] = {"type": "json_object"}
-                except Exception:
-                    pass
+                kwargs["response_format"] = {"type": "json_object"}
             try:
                 resp = await self._client.chat.completions.create(**kwargs)
             except Exception as e:

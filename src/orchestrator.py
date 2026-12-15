@@ -22,7 +22,6 @@ async def run(
     profile = yaml.safe_load(profile_path.read_text(encoding="utf-8"))
 
     store = Store(data_dir / "jobs.db")
-    router = None if dry_run else Router.from_env()
 
     # ---- 1. Scout ---------------------------------------------------------
     print("[1/7] scouting …")
@@ -56,6 +55,9 @@ async def run(
     if dry_run:
         print("[dry-run] stopping before LLM stages")
         return
+
+    # Router is only needed past this point.
+    router = Router.from_env()
 
     # ---- 4. Triage -------------------------------------------------------
     print(f"[4/7] triage ({len(todo_triage)}) …")
