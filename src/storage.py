@@ -1,4 +1,4 @@
-"""SQLite tracker. Single file, no server."""
+"""SQLite tracker. Single file, no server"""
 import sqlite3
 import json
 import time
