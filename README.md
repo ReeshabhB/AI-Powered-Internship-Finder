@@ -43,7 +43,14 @@ python run.py --dry-run            # scout + triage, skip LLM-heavy stages
 
 ## Costs
 
-Running on `deepseek/deepseek-chat` for triage and `anthropic/claude-sonnet-4.5` for scoring/writing, ~200 listings → a dollar or two. Change model slugs in `src/router.py`.
+Default stack is **OmniRoute** pointed at free-tier providers (Gemini, DeepSeek, Mistral, Groq, NVIDIA NIM). Running ~200 listings/day → **$0**, bounded only by free-provider rate limits.
+
+If you'd rather use paid models (OpenRouter, direct OpenAI/Anthropic, etc.):
+- set `LLM_BASE_URL` + `LLM_API_KEY` in `.env` to that endpoint
+- override per-role slugs via `MODEL_TRIAGE`, `MODEL_SCORER`, `MODEL_RESUME`, `MODEL_COVER` env vars
+- rough spend on `anthropic/claude-sonnet-4.5` for scoring/writing: $0.01–$0.03 per scored listing. 200 listings ≈ $2–$5.
+
+Common hybrid: free models for the bulk (triage/score) + paid model for resume/cover on your top handful of matches.
 
 ## Honest notes
 
