@@ -1,4 +1,4 @@
-# ai_intern_find
+# AI Powered Internship Finder - BETA
 
 7-agent internship hunter. Scrapes listings, scores fit, tailors resume bullets, drafts cover letters, tracks everything in SQLite. All LLM calls go through OpenRouter so you can swap models per role.
 
