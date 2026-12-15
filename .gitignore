@@ -1,0 +1,45 @@
+# --- Secrets & personal data (NEVER commit) ------------------------------
+.env
+.env.*
+!.env.example
+config/profile.yaml
+RB_Resume*.pdf
+RB_Resume*.docx
+
+# --- Runtime output ------------------------------------------------------
+data/
+*.db
+*.db-journal
+*.sqlite
+
+# --- Python --------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+# Windows venv created with `python -m venv .` lands these at the project root
+Lib/
+Lib64/
+Scripts/
+Include/
+share/
+bin/
+pyvenv.cfg
+build/
+dist/
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- IDE / OS ------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,71 @@
+# Copy this to config/profile.yaml and fill in your real info.
+# profile.yaml is gitignored — safe to put personal data there.
+
+personal:
+  name: "First Last"
+  email: "you@example.com"
+  phone: ""
+  location: "City, State"
+  linkedin: "https://linkedin.com/in/you"
+  github: "https://github.com/you"
+  website: ""
+  pronouns: ""
+
+education:
+  - school: "Your University"
+    degree: "B.S. / A.A.S. Your Program"
+    gpa: "3.X"
+    grad_month: "May"
+    grad_year: 2027
+    coursework:
+      - "Data Structures"
+      - "Algorithms"
+      - "Operating Systems"
+
+work_authorization:
+  us_citizen_or_pr: true
+  requires_sponsorship: false
+  clearance: null
+  military_service: ""   # e.g. "USMC Reserve, MOS 0671, Secret-eligible"
+
+targets:
+  season: "Summer 2027 or Spring 2027"
+  roles:
+    - "Software Engineering Intern"
+    - "Data Analyst Intern"
+    - "Machine Learning Intern"
+  locations:
+    - "Remote"
+    - "New York, NY"
+    - "San Francisco, CA"
+  must_have_keywords:
+    - "python"
+    - "machine learning"
+  dealbreakers:
+    - "senior"
+    - "staff"
+    - "principal"
+    - "phd"
+    - "clearance required"
+
+skills:
+  languages: ["Python", "C++", "SQL"]
+  frameworks: ["PyTorch", "FastAPI"]
+  infra: ["Docker", "Postgres"]
+  other: []
+
+experience:
+  - org: "Last Internship"
+    role: "SWE Intern"
+    dates: "May 2025 – Aug 2025"
+    bullets:
+      - "Built X that did Y, cutting Z by N%."
+      - "Shipped feature used by M users."
+
+voice:
+  tone: "direct, technical, zero fluff"
+  signature: "Thanks,\nFirst Last"
+
+companies:
+  - { ats: "greenhouse", slug: "stripe" }
+  - { ats: "ashby", slug: "openai" }
